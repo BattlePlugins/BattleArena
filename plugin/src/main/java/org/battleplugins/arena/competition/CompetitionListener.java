@@ -75,6 +75,14 @@ class CompetitionListener<T extends Competition<T>> implements ArenaListener, Co
             return;
         }
 
+        // Bukkit's getKiller() returns the last player to damage the victim,
+        // which can be the victim themselves (e.g. their own TNT, fireball or
+        // arrow, possibly followed by a fall or the void). That is a suicide,
+        // not a kill, so don't award kill credit for it.
+        if (killer.getUniqueId().equals(player.getPlayer().getUniqueId())) {
+            return;
+        }
+
         ArenaPlayer killerPlayer = ArenaPlayer.getArenaPlayer(killer);
         if (killerPlayer == null) {
             return;
